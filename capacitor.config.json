@@ -1,0 +1,13 @@
+{
+  "appId": "com.voraix.app",
+  "appName": "VORAIX",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
