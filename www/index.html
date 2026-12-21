@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VORAIX</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="kilit" class="kilit"><div class="kilit-kutu">
+<div class="orb-kucuk" style="margin:auto"></div><h1>VORAIX</h1>
+<p class="alt" id="kilitAlt">Sizi bekliyordum, Efendim.</p>
+<input id="pinGiris" type="password" maxlength="6" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key==='Enter')pinKontrol()">
+<button onclick="pinKontrol()">Giriş</button><p id="pinHata" class="hata"></p></div></div>
+
+<div id="uygulama" class="gizli">
+<header><div class="marka"><div class="orb-kucuk"></div><div><h1>VORAIX</h1><span id="durum" class="durum">Hazır</span></div></div>
+<div class="butonlar"><select id="kisiSec" onchange="kisiDegis()"></select>
+<button id="bAcil" class="acil" onclick="acilDurdur()">Acil Durdur</button>
+<button id="bMenu" onclick="menuAc()">☰</button></div></header>
+<div id="durBanner" class="banner gizli"></div>
+<div id="ajanBar" class="ajanBar gizli"></div>
+<main id="sohbet" class="sohbet"><div class="karsilama"><div class="orb"></div><h2 id="kTitle">Merhaba Efendim.</h2><p id="kAlt">Ben VORAIX. Bir şey yazın.</p></div></main>
+<div id="hizli" class="hizli"></div>
+<div id="fotoOn" class="fotoOn gizli"><span>📷 Fotoğraf eklendi</span><button onclick="fotoKaldir()">✕</button></div>
+<footer class="giris"><button class="ikon" id="bFoto" onclick="document.getElementById('fotoDosya').click()">📷</button><input type="file" id="fotoDosya" accept="image/*" class="gizli" onchange="fotoSec(event)"><button class="ikon" id="bMik" onclick="mikrofon()">🎤</button><input id="mesaj" type="text" onkeydown="if(event.key==='Enter')gonder()">
+<button class="gonder" id="bGonder" onclick="gonder()">Gönder</button></footer></div>
+
+<div id="menu" class="panel"><div class="panel-ic"><h3 id="mBaslik">Menü</h3>
+<button class="blok" id="mAyar" onclick="ayarlarAc()">Ayarlar</button>
+<button class="blok" id="mArac" onclick="aracAc()">Araçlar</button>
+<button class="blok" onclick="kisilikAc()">🎭 Konuşma Tarzı</button>
+<button class="blok" onclick="ajanPaneliAc('*')">🤖 Ajanlar (59)</button>
+<button class="blok" onclick="orbisAc()">🏙️ Orbis Kasabası</button>
+<button class="blok" onclick="hikCiz()">📖 Hikâye Modu</button>
+<button class="blok" onclick="favoriAc()">⭐ Favoriler</button>
+<button class="blok" id="mTemiz" onclick="sohbetTemizle();paneKapat('menu')">Temizle</button>
+<button class="blok" id="mKilit" onclick="kilidiAc()">Kilidi Aç</button>
+<button class="blok ikincil" onclick="paneKapat('menu')">✕</button></div></div>
+
+<div id="ayarlar" class="panel"><div class="panel-ic"><h3 id="aBaslik">Ayarlar</h3>
+<label id="lDil">Dil</label><select id="dilSec"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option></select>
+<label id="lSag">Yapay zekâ sağlayıcısı</label><select id="sagSec" onchange="saglayiciDegis()"></select>
+<label>API anahtarı</label><input id="apiAnahtari" type="password" placeholder="Anahtar">
+<p class="ipucu">Anahtar sadece bu telefonda saklanır.</p>
+<label>Model</label><input id="modelAd" type="text" placeholder="Model adı">
+<label>PIN (4-6)</label><input id="pinAyar" type="password" maxlength="6" inputmode="numeric">
+<label>Hitap</label><input id="hitapAyar" type="text" placeholder="Efendim">
+<label id="lIl">Yaşadığın il</label><select id="ilSec"></select>
+<label id="lHaf">Hafıza modu</label><select id="hafModSec"><option value="kalici">Kalıcı</option><option value="oturum">Sadece oturum</option></select>
+<div class="satir"><input type="checkbox" id="gunlukOzet"><span>Her akşam 21:00 hatırlatma bildirimi</span></div>
+<div class="satir"><input type="checkbox" id="sesliCevap"><span id="lSesli">Sesli cevap ver</span></div>
+<label>Hafıza notları</label><textarea id="hafizaKutu"></textarea>
+<div class="ayar-butonlar"><button onclick="ayarKaydet()" id="bKaydet">Kaydet</button><button class="ikincil" onclick="paneKapat('ayarlar')" id="bKapat">Kapat</button></div>
+<button class="tehlike" onclick="anahtarSil()">Anahtarı Sil</button></div></div>
+
+<div id="araclar" class="panel"><div class="panel-ic"><h3 id="tBaslik">Araçlar</h3>
+<label id="tTaslak">Dosya Taslağı</label>
+<input id="taslakKonu" type="text" placeholder="Ne hakkında? (ör. fizik ödevi özeti)">
+<select id="taslakTur"><option value="md">Markdown (.md)</option><option value="py">Python (.py)</option><option value="js">JavaScript (.js)</option><option value="json">JSON (.json)</option><option value="csv">CSV (.csv)</option></select>
+<button class="blok" onclick="taslakUret()" id="bTaslak">Oluştur</button>
+<pre id="taslakCikti" class="cikti"></pre><button class="blok ikincil" onclick="taslakKopyala()" id="bKopya">Kopyala</button>
+<label id="tRehber">Adım Adım Rehber</label>
+<input id="rehberKonu" type="text" placeholder="Ne yapmak istiyorsun? (ör. kakaolu kek)">
+<button class="blok" onclick="rehberUret()" id="bRehber">Oluştur</button>
+<button class="blok ikincil" onclick="paneKapat('araclar')">✕</button></div></div>
+
+<div id="rehberKaplama" class="rehber gizli"><div class="rehber-ic"><strong>LIVE REHBER</strong><p id="rehberMetin"></p>
+<div class="satir"><button onclick="rehberGit(-1)" id="bOnce">Önceki</button><span id="rehberSayi"></span><button onclick="rehberGit(1)" id="bSonra">Sonraki</button><button class="ikincil" onclick="rehberKapat()">✕</button></div></div></div>
+
+<script src="iller.js"></script><script src="i18n.js"></script><script src="kuzenler.js"></script>
+<script src="hafiza.js"></script><script src="kisilik.js"></script><script src="ajanlar.js"></script><script src="hikaye.js"></script><script src="saglayici.js"></script><script src="app.js"></script></body></html>
